@@ -9,6 +9,11 @@ class SentimentModule(NLPModule):
     title = "Sentiment Analysis"
     description = "Is the tone positive, negative or neutral? (English)"
     order = 10
+    nav_label = "Sentiment"
+    icon = "gauge"
+    sample = ("I have used these headphones for a month and I love them. The sound "
+              "is clear, the battery is excellent and they feel comfortable all day. "
+              "The case is a little bulky, but that is a small complaint.")
 
     THRESHOLD = 0.1  # polarity within +/- this counts as neutral
 

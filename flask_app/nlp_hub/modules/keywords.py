@@ -10,6 +10,13 @@ class KeywordModule(NLPModule):
     title = "Keyword Extraction"
     description = "The terms that appear most, after removing stop words."
     order = 30
+    nav_label = "Keywords"
+    icon = "tag"
+    sample = ("Solar panels turn sunlight into electricity. A home solar system "
+              "usually includes panels, an inverter and sometimes a battery. The "
+              "inverter changes the direct current from the panels into alternating "
+              "current for the home. A battery stores extra solar electricity so the "
+              "home can use it at night.")
 
     TOP_N = 10
 

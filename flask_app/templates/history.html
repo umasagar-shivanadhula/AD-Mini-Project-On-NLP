@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/history_result.html" import result_view %}
+
+{% block title %}My History{% endblock %}
+
+{% block content %}
+<div class="container history">
+  <header class="page-header">
+    <div>
+      <h1>My History</h1>
+      <p class="muted">{{ records.total }} saved {{ "analysis" if records.total == 1 else "analyses" }}. Only you can see them.</p>
+    </div>
+  </header>
+
+  {% if records.items %}
+  <ol class="history__list">
+    {% for record in records.items %}
+    {% set module = modules.get(record.feature) %}
+    {% set title = module.title if module else record.feature %}
+    {% set when = record.created_at.strftime("%d %b %Y, %H:%M") %}
+    <li class="panel record" data-feature="{{ record.feature }}">
+      <div class="record__header">
+        <h2><span class="mark mark--{{ record.feature }}">{{ title }}</span></h2>
+        <time datetime="{{ record.created_at.isoformat() }}Z">{{ when }} UTC</time>
+        <form method="post" action="{{ url_for('history.delete', record_id=record.id, page=records.page) }}"
+              data-confirm="Delete this saved analysis?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="button button--danger"
+                  aria-label="Delete {{ title }} saved on {{ when }} UTC">{{ icon("trash") }} Delete</button>
+        </form>
+      </div>
+      <blockquote class="record__input">{{ record.input_snippet }}</blockquote>
+      {{ result_view(record.feature, record.result) }}
+    </li>
+    {% endfor %}
+  </ol>
+
+  {% if records.pages > 1 %}
+  <nav class="pagination" aria-label="History pages">
+    {% if records.has_prev %}<a class="button" href="{{ url_for('history.index', page=records.prev_num) }}">Newer</a>{% endif %}
+    <span>Page {{ records.page }} of {{ records.pages }}</span>
+    {% if records.has_next %}<a class="button" href="{{ url_for('history.index', page=records.next_num) }}">Older</a>{% endif %}
+  </nav>
+  {% endif %}
+
+  {% else %}
+  <div class="panel empty-state">
+    <h2>Nothing saved yet</h2>
+    <p>Run an analysis and it will show up here.</p>
+    <div class="button-row">
+      {% for m in modules.values() %}
+      <a class="button" href="{{ url_for('nlp_hub.feature', name=m.name) }}">{{ m.title }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

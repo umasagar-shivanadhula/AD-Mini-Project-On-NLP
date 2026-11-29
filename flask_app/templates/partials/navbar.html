@@ -1,0 +1,44 @@
+{% from "partials/icons.html" import icon %}
+{% set current_feature = request.view_args.get("name") if request.view_args else none %}
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main">
+    <a class="brand" href="{{ url_for('nlp_hub.index') }}">
+      <span class="brand__mark" aria-hidden="true">Aa</span>
+      <span>NLP Hub</span>
+    </a>
+
+    <div class="navbar__tools">
+      <button type="button" class="icon-button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+        <span class="theme-icon theme-icon--moon">{{ icon("moon") }}</span>
+        <span class="theme-icon theme-icon--sun">{{ icon("sun") }}</span>
+      </button>
+      <button type="button" class="icon-button nav-toggle" id="nav-toggle"
+              aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">{{ icon("menu") }}</button>
+    </div>
+
+    <div class="nav-menu" id="nav-menu">
+      <ul class="nav-links">
+        {% for m in nav_modules %}
+        <li><a href="{{ url_for('nlp_hub.feature', name=m.name) }}"
+               {% if current_feature == m.name %}aria-current="page"{% endif %}>{{ m.nav_label or m.title }}</a></li>
+        {% endfor %}
+        {% if current_user.is_authenticated %}
+        <li><a href="{{ url_for('history.index') }}"
+               {% if request.endpoint == 'history.index' %}aria-current="page"{% endif %}>My History</a></li>
+        {% endif %}
+      </ul>
+      <div class="nav-account">
+        {% if current_user.is_authenticated %}
+        <span class="nav-user">{{ current_user.username }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="button button--quiet">Log out</button>
+        </form>
+        {% else %}
+        <a class="button button--quiet" href="{{ url_for('auth.login') }}">Log in</a>
+        <a class="button button--primary" href="{{ url_for('auth.register') }}">Sign up</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+</header>

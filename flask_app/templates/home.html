@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+<section class="hero container">
+  <div class="hero__copy">
+    <h1>See what your text is saying</h1>
+    <p class="lead">Paste a review, an article or your own draft. Check its tone, shorten it, pull out its key terms or find its topic.</p>
+    <div class="button-row">
+      {% if current_user.is_authenticated %}
+      <a class="button button--primary button--large" href="{{ url_for('nlp_hub.feature', name=(modules|list|first).name) if modules else url_for('history.index') }}">Analyse text</a>
+      <a class="button button--large" href="{{ url_for('history.index') }}">View my history</a>
+      {% else %}
+      <a class="button button--primary button--large" href="{{ url_for('auth.register') }}">Create an account</a>
+      <a class="button button--large" href="{{ url_for('auth.login') }}">Log in</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <figure class="specimen">
+    <blockquote>
+      <p>The new <mark class="mark mark--keywords">phone</mark>’s <mark class="mark mark--keywords">battery</mark> easily lasts two days, and the <mark class="mark mark--keywords">camera</mark> takes <mark class="mark mark--sentiment">wonderful</mark> photos at night. It is <mark class="mark mark--sentiment">a little heavy</mark>, but <mark class="mark mark--summarize">I would buy it again</mark>.</p>
+    </blockquote>
+    <p class="specimen__topic"><span class="mark mark--classify">Topic: technology</span></p>
+    <figcaption>
+      An illustration of what each tool looks for:
+      <ul class="legend">
+        <li><span class="swatch mark--sentiment"></span>tone</li>
+        <li><span class="swatch mark--summarize"></span>main point</li>
+        <li><span class="swatch mark--keywords"></span>key terms</li>
+        <li><span class="swatch mark--classify"></span>topic</li>
+      </ul>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="container features" aria-labelledby="features-title">
+  <h2 id="features-title">Choose a tool</h2>
+  <ul class="feature-grid">
+    {% for m in modules %}
+    <li class="feature-card" data-feature="{{ m.name }}">
+      <div class="feature-card__preview" aria-hidden="true">
+        {% if m.name == "sentiment" %}
+        <svg viewBox="0 0 120 66"><path class="preview-track" d="M12 60a48 48 0 0 1 96 0"/><path class="preview-fill" d="M12 60a48 48 0 0 1 77-38"/><path class="preview-needle" d="M60 60 82 31"/></svg>
+        {% elif m.name == "summarize" %}
+        <span class="preview-lines"><i></i><i></i><i></i><i></i></span>
+        {% elif m.name == "keywords" %}
+        <span class="preview-chips"><i></i><i></i><i></i><i></i><i></i></span>
+        {% elif m.name == "classify" %}
+        <span class="preview-bars"><i></i><i></i><i></i></span>
+        {% else %}
+        <span class="preview-generic">{{ icon(m.icon) }}</span>
+        {% endif %}
+      </div>
+      <h3>
+        <a class="feature-card__link" href="{{ url_for('nlp_hub.feature', name=m.name) }}">{{ icon(m.icon) }} {{ m.title }}</a>
+      </h3>
+      <p>{{ m.description }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if not current_user.is_authenticated %}
+  <p class="muted">The tools need a free account, so your results can be saved to your own history.</p>
+  {% endif %}
+</section>
+{% endblock %}

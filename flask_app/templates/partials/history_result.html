@@ -1,0 +1,26 @@
+{# A compact view of a saved result. Unknown features get a key and value list. #}
+{% macro percent(value) %}{{ "%.1f"|format(value * 100) }}%{% endmacro %}
+
+{% macro result_view(feature, r) %}
+  {% if feature == "sentiment" and "label" in r %}
+  <p><span class="badge badge--{{ r['label']|lower }}">{{ r["label"] }}</span>
+     Polarity {{ r["polarity"] }}, subjectivity {{ r["subjectivity"] }}</p>
+  {% elif feature == "summarize" and "summary" in r %}
+  <p>{{ r["summary"] }}</p>
+  <p class="muted">{{ r["original_words"] }} words summarized in {{ r["summary_words"] }}.</p>
+  {% elif feature == "keywords" and "keywords" in r %}
+  <ul class="chips">
+    {% for k in r["keywords"] %}<li class="chip">{{ k["term"] }} <span class="chip__count">{{ k["count"] }}</span></li>{% endfor %}
+  </ul>
+  {% elif feature == "classify" and "scores" in r %}
+  <p><strong>{{ r["category"]|capitalize }}</strong></p>
+  <p class="muted">{% for s in r["scores"][:3] %}{{ s["label"] }} {{ percent(s["score"]) }}{{ ", " if not loop.last }}{% endfor %}</p>
+  {% else %}
+  <dl class="generic">
+    {% for key, value in r.items() %}
+    <dt>{{ key.replace("_", " ")|capitalize }}</dt>
+    <dd>{{ value|tojson if value is mapping or (value is sequence and value is not string) else value }}</dd>
+    {% endfor %}
+  </dl>
+  {% endif %}
+{% endmacro %}
