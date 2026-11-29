@@ -7,8 +7,8 @@ from nlp_hub.preprocessing import TextPreprocessor
 
 
 @pytest.fixture(scope="module")
-def client():
-    return create_app().test_client()
+def client(nlp_config):
+    return create_app(config=nlp_config).test_client()
 
 
 def test_all_four_modules_are_discovered():
@@ -47,14 +47,14 @@ def test_limits_and_unknown_feature(client):
     assert client.post("/api/summarize", json={"text": "too short"}).status_code == 400
 
 
-def test_new_module_needs_no_route_changes():
+def test_new_module_needs_no_route_changes(nlp_config):
     class WordCount(NLPModule):
         name, title, description = "count", "Word Count", "Counts words."
 
         def run(self, text):
             return {"words": len(text.split())}
 
-    app = create_app({"count": WordCount()})
+    app = create_app({"count": WordCount()}, nlp_config)
     assert app.test_client().post("/api/count", json={"text": "a b c"}).get_json() == {"words": 3}
     assert b"Word Count" in app.test_client().get("/").data
 

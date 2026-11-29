@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block title %}{{ module.title }}{% endblock %}
+
+{% block content %}
+<div class="container workspace" data-feature="{{ module.name }}" id="workspace"
+     data-title="{{ module.title }}" data-endpoint="{{ url_for('nlp_hub.analyse', name=module.name) }}"
+     data-login="{{ url_for('auth.login', next=request.path) }}" data-max="{{ max_chars }}">
+  <header class="page-header">
+    <span class="page-header__icon">{{ icon(module.icon) }}</span>
+    <div>
+      <h1>{{ module.title }}</h1>
+      <p class="muted">{{ module.description }}</p>
+    </div>
+  </header>
+
+  <noscript><p class="notice notice--error">Turn on JavaScript to analyse text.</p></noscript>
+
+  <div class="workspace__grid">
+    <form class="panel" id="form" novalidate>
+      <label for="text">Your text</label>
+      <textarea id="text" name="text" rows="12" maxlength="{{ max_chars }}"
+                placeholder="Type or paste text here" aria-describedby="counter"></textarea>
+      <p class="counter" id="counter"><span id="words">0 words</span> <span id="chars">0 / {{ "{:,}".format(max_chars) }} characters</span></p>
+
+      <div class="button-row button-row--tools">
+        {% if module.sample %}
+        <button type="button" class="button button--quiet" id="sample" data-sample="{{ module.sample }}">Use sample text</button>
+        {% endif %}
+        <label class="button button--quiet file-button">
+          {{ icon("upload") }} Load .txt file
+          <input type="file" id="file" accept=".txt,text/plain">
+        </label>
+        <button type="button" class="button button--quiet" id="clear">Clear</button>
+      </div>
+
+      <button type="submit" class="button button--primary button--large button--block" id="run">Analyse</button>
+    </form>
+
+    <section class="panel results" aria-labelledby="results-title">
+      <div class="results__header">
+        <h2 id="results-title">Result</h2>
+        <button type="button" class="button button--quiet" id="copy" disabled>{{ icon("copy") }} Copy result</button>
+      </div>
+
+      <div class="results__empty" id="empty">
+        <p>Your result will appear here.</p>
+        <p class="muted">Each successful analysis is saved to <a href="{{ url_for('history.index') }}">My History</a> with a short snippet of your text.</p>
+      </div>
+
+      <div class="results__loading" id="loading" role="status" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Analysing your text</p>
+        <p class="muted" id="slow-note" hidden>Still working. The first run of a model downloads it, which can take a few minutes.</p>
+      </div>
+
+      <div id="result" aria-live="polite" hidden></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/feature.js') }}"></script>
+{% endblock %}

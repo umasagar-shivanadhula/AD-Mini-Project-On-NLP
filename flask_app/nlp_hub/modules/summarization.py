@@ -9,6 +9,17 @@ class SummarizationModule(NLPModule):
     title = "Summarization"
     description = "A short summary of a longer passage (at least 40 words)."
     order = 20
+    nav_label = "Summarize"
+    icon = "lines"
+    sample = ("The city library opened a new evening programme this month to help "
+              "adults learn basic computer skills. Classes run twice a week and cover "
+              "email, online forms, safe passwords and video calls. Volunteers from a "
+              "nearby college teach in small groups so that each learner gets time to "
+              "practise. Forty people joined in the first week, and the library has "
+              "started a waiting list. Staff say many learners want to apply for jobs "
+              "or use government services without asking relatives for help. The "
+              "library plans to add a weekend session in the new year if it can find "
+              "more volunteers.")
 
     MODEL = "sshleifer/distilbart-cnn-12-6"
     MIN_WORDS = 40

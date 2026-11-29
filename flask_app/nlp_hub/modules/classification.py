@@ -9,6 +9,10 @@ class ClassificationModule(NLPModule):
     title = "Text Classification"
     description = "Which topic fits the text best?"
     order = 40
+    nav_label = "Classify"
+    icon = "bars"
+    sample = ("The research team used a new telescope to study the atmosphere of a "
+              "distant planet and found signs of water vapour in its clouds.")
 
     MODEL = "typeform/distilbert-base-uncased-mnli"
     LABELS = ["technology", "business", "sports", "politics",

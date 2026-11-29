@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "auth/_fields.html" import field %}
+
+{% block title %}Log in{% endblock %}
+
+{% block content %}
+<div class="container auth">
+  <section class="panel auth__card">
+    <h1>Log in</h1>
+    <p class="muted">Pick up where you left off.</p>
+    {% if failed %}<p class="notice notice--error" role="alert">Wrong username or password.</p>{% endif %}
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ field(form.username, "username") }}
+      {{ field(form.password, "current-password") }}
+      {{ form.submit(class="button button--primary button--large button--block") }}
+    </form>
+    <p>New here? <a href="{{ url_for('auth.register', next=request.args.get('next')) }}">Create an account</a></p>
+  </section>
+</div>
+{% endblock %}

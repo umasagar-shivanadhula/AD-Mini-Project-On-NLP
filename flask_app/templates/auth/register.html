@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "auth/_fields.html" import field %}
+
+{% block title %}Create an account{% endblock %}
+
+{% block content %}
+<div class="container auth">
+  <section class="panel auth__card">
+    <h1>Create an account</h1>
+    <p class="muted">Use the four tools and keep a history of your results.</p>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ field(form.username, "username", "3 to 30 letters, numbers, dots, hyphens or underscores.") }}
+      {{ field(form.password, "new-password", "At least 8 characters.") }}
+      {{ field(form.confirm, "new-password") }}
+      {{ form.submit(class="button button--primary button--large button--block") }}
+    </form>
+    <p>Already have an account? <a href="{{ url_for('auth.login', next=request.args.get('next')) }}">Log in</a></p>
+  </section>
+</div>
+{% endblock %}

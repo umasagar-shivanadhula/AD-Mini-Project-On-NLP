@@ -1,0 +1,15 @@
+{% macro field(f, autocomplete, hint="") %}
+<div class="field">
+  {{ f.label }}
+  {% set described = [] %}
+  {% if hint %}{% set _ = described.append(f.id ~ "-hint") %}{% endif %}
+  {% if f.errors %}{% set _ = described.append(f.id ~ "-error") %}{% endif %}
+  {% set attributes = {"autocomplete": autocomplete, "required": true} %}
+  {% if described %}{% set _ = attributes.update({"aria-describedby": described|join(" ")}) %}{% endif %}
+  {% if f.errors %}{% set _ = attributes.update({"aria-invalid": "true"}) %}{% endif %}
+  {% if f.name == "username" %}{% set _ = attributes.update({"autocapitalize": "none", "spellcheck": "false"}) %}{% endif %}
+  {{ f(**attributes) }}
+  {% if hint %}<p class="field__hint" id="{{ f.id }}-hint">{{ hint }}</p>{% endif %}
+  {% if f.errors %}<p class="field__error" id="{{ f.id }}-error">{{ f.errors|join(" ") }}</p>{% endif %}
+</div>
+{% endmacro %}
