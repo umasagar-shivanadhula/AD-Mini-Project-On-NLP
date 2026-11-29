@@ -15,7 +15,7 @@ from .routes import create_blueprint
 
 def create_app(modules=None, config=None):
     """Build the app. Tests can pass their own modules and settings."""
-    app = Flask(__name__, template_folder="../templates", static_folder="../static")
+    app = Flask(__name__)
     app.config.from_mapping(load_config())
     app.config.update(config or {})
     app.json.sort_keys = False

@@ -9,7 +9,7 @@ class NLPModule(ABC):
     title       label shown in the UI
     description one line shown under the title
     nav_label   optional shorter label for the navigation bar
-    icon        optional icon name from templates/partials/icons.html
+    icon        optional icon name from nlp_hub/templates/partials/icons.html
     sample      optional example text for the "Use sample text" button
     """
 
