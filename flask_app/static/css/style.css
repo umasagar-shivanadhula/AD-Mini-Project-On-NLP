@@ -140,7 +140,9 @@ ul, ol { margin: 0; padding: 0; }
 .navbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-block: var(--space-3); }
 .brand { display: inline-flex; align-items: center; gap: var(--space-2); margin-right: auto; color: var(--ink); font: 800 1.25rem var(--font-display); text-decoration: none; }
 .brand:hover { color: var(--ink); }
-.brand__mark { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-s); font-size: 1.05rem; background: linear-gradient(transparent 58%, var(--hl-summarize) 58% 84%, transparent 84%), var(--surface-2); }
+.brand__mark { flex: none; width: 2.25rem; height: 2.25rem; fill: var(--accent); }
+.brand__tail { stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; }
+.brand__letter { fill: none; stroke: var(--on-accent); stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round; }
 .navbar__tools { display: flex; gap: var(--space-2); }
 .nav-menu { flex-basis: 100%; }
 .js .nav-menu:not(.is-open) { display: none; }
@@ -153,8 +155,10 @@ ul, ol { margin: 0; padding: 0; }
 .nav-account { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); }
 .nav-user { font-weight: 700; margin-right: auto; overflow-wrap: anywhere; }
 .site-footer { margin-top: var(--space-8); border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
-.site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-5); }
+.site-footer__inner { display: grid; gap: var(--space-1); padding-block: var(--space-5); }
 .site-footer p { margin: 0; }
+.site-footer__name { color: var(--ink); font: 800 1.15rem var(--font-display); }
+.site-footer__legal { margin-top: var(--space-3) !important; font-size: .875rem; }
 
 /* ---------- Home ---------- */
 .hero { display: grid; gap: var(--space-6); padding-block: var(--space-7); }
