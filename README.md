@@ -139,9 +139,4 @@ class WordCountModule(NLPModule):
 |---|---|
 | ![History page](docs/screenshots/history.png) | <img src="docs/screenshots/mobile.png" alt="Home page on a phone" width="260"> |
 
-## Limitations
 
-- No limit on repeated login attempts, no password reset and no email check.
-- The database tables are created at startup; there are no migrations.
-- `python app.py` starts Flask's development server. Use a production WSGI
-  server before putting the app on the public internet.
